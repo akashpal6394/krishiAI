@@ -1,0 +1,25 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Java
+backend/target/
+*.class
+
+# Python
+ml-service/.venv/
+ml-service/__pycache__/
+ml-service/.pytest_cache/
+*.pyc
+
+# Node
+web/node_modules/
+web/dist/
+web/*.log
+
+# Environment
+.env
+.env.local
+application-local.yml

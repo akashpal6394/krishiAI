@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: krishiai-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:krishiai;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+krishiai:
+  ml-service-url: ${ML_SERVICE_URL:http://localhost:8000}
+
