@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Bell, Leaf, LineChart, Mic, Send, Sprout, Upload, X } from 'lucide-react';
+import { Bell, Leaf, LineChart, Mic, Moon, Send, Sprout, Sun, Upload, X } from 'lucide-react';
 import './styles.css';
 
 const marketRows = [
@@ -55,8 +55,25 @@ function analyzeImage(file) {
   return 'Crop image uploaded. For best disease detection, use a sharp daylight image with the affected leaf filling most of the frame.';
 }
 
+function readStoredTheme() {
+  try {
+    return window.localStorage?.getItem('krishiai-theme') || 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function storeTheme(theme) {
+  try {
+    window.localStorage?.setItem('krishiai-theme', theme);
+  } catch {
+    // Some embedded browsers block storage; the in-session toggle still works.
+  }
+}
+
 function App() {
   const [message, setMessage] = useState('');
+  const [theme, setTheme] = useState(readStoredTheme);
   const [imagePreview, setImagePreview] = useState(null);
   const [imageName, setImageName] = useState('');
   const [imageAdvice, setImageAdvice] = useState('');
@@ -80,6 +97,14 @@ function App() {
     }),
     []
   );
+
+  useEffect(() => {
+    storeTheme(theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
+  }
 
   function sendMessage(event) {
     event.preventDefault();
@@ -193,7 +218,7 @@ function App() {
   }
 
   return (
-    <main className="shell">
+    <main className="shell" data-theme={theme}>
       <aside className="sidebar">
         <div className="brand">
           <Sprout size={28} />
@@ -226,9 +251,15 @@ function App() {
             accept="image/*"
             onChange={handleImageChange}
           />
-          <button type="button" onClick={uploadCropPhoto}>
-            <Upload size={18} /> Upload crop photo
-          </button>
+          <div className="topbar-actions">
+            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-pressed={theme === 'dark'}>
+              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+              {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            </button>
+            <button type="button" onClick={uploadCropPhoto}>
+              <Upload size={18} /> Upload crop photo
+            </button>
+          </div>
         </header>
 
         <section className="grid">
